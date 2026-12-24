@@ -2,7 +2,7 @@
 
 # Helper Scripts Reference
 
-Both helper scripts are zero-dependency, executable, and designed for deterministic agent and CLI execution.
+The agent calls these two scripts during a run, and you can call them yourself. The Python script uses only the standard library. The shell script needs `gh`, `curl`, and `shasum` or `sha256sum`.
 
 ## Table of Contents
 
@@ -42,6 +42,12 @@ Fetches the latest or specified GitHub release tag, downloads the canonical GitH
 }
 ```
 
+To use the values in a shell script, read them with `jq`:
+
+```bash
+./scripts/fetch_release_info.sh --repo owner/project | jq -r .sha256
+```
+
 When invoked from a git working tree with uncommitted changes and no `--repo` flag, `cwd_dirty` is set to `true` and a warning is emitted to stderr.
 
 ## `scripts/refactor_tap_readme.py`
@@ -59,6 +65,8 @@ Parses a Homebrew tap `README.md`, locates the `| Formula | Description | Instal
 | `--source URL` | Yes | None | Source repository URL. GitHub URLs render as `[owner/repo](url)`. |
 | `--section HEADING` | No | `Formulas` | Heading name used when appending a new table section. |
 | `--dry-run` | No | `false` | Print resulting Markdown to stdout without modifying disk. |
+
+The table must have `Formula` as its first column, plus `Description` and `Install`. When no table matches, the script appends a new section. See [Troubleshooting](troubleshooting.md#a-second-formula-table-appears-in-the-readme) if your tap uses a custom table.
 
 ### Example
 

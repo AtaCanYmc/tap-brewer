@@ -2,7 +2,9 @@
 
 # Publishing Workflow
 
-`tap-brewer` executes a deterministic five-step pipeline that isolates all git mutations inside `/tmp/tap-brewer-work/<tap-repo-name>` and leaves the user's project working directory untouched.
+`tap-brewer` guides the agent through five steps. All git changes happen inside `/tmp/tap-brewer-work/<tap-repo-name>`, so your project's working directory stays untouched.
+
+This page describes the process. For a first run, follow [Getting started](getting-started.md).
 
 ## Table of Contents
 

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tap-brewer: publish your project to Homebrew with an AI agent</title>
+  <meta name="description" content="A skill for AI coding agents that writes your project's Homebrew formula, updates your tap, and shows you the diff before anything is pushed.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://atacanymc.com.tr/tap-brewer/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://atacanymc.com.tr/tap-brewer/">
+  <meta property="og:title" content="tap-brewer: put your project on tap">
+  <meta property="og:description" content="A skill for AI coding agents that writes your project's Homebrew formula, updates your tap, and shows you the diff before anything is pushed.">
+  <meta property="og:image" content="https://atacanymc.com.tr/tap-brewer/assets/social.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="A copper beer tap pouring next to the words: Put your project on tap.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&amp;family=Hepta+Slab:wght@800&amp;display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="foam">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="./"><img src="assets/logo.png" alt="" width="36" height="36">tap-brewer</a>
+        <a href="#how">How it works</a>
+        <a href="#install">Install</a>
+        <a href="#docs">Docs</a>
+        <a href="https://github.com/AtaCanYmc/tap-brewer">GitHub</a>
+      </nav>
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Put your project on tap.</h1>
+          <p class="lede">tap-brewer is a skill for AI coding agents. Ask from inside your project, and the agent writes its Homebrew formula, updates your tap, and shows you the diff before anything is pushed.</p>
+          <div class="command"><code>npx skills add AtaCanYmc/tap-brewer</code></div>
+          <p class="agents">For Claude Code, Antigravity, Gemini CLI, Cursor, and Codex. Free under the MIT license.</p>
+        </div>
+        <div class="tap" aria-hidden="true">
+          <svg viewBox="0 0 272 272" fill="#a9582f"><path d="M132 0h40l-9 92h-22z"/><path fill="#7d3d1e" d="M143 96h18v24h-18z"/><path d="M122 120h60v18h-60z"/><path d="M0 112h20v92H0z"/><path fill="#7d3d1e" d="M20 128h12v60H20z"/><path d="M32 138h136c30 0 46 20 46 50v62h-34v-54c0-8-4-12-12-12H32z"/><path fill="#7d3d1e" d="M176 250h42v14h-42z"/><path fill="#d98a5c" d="M32 146h136c20 0 33 10 37 26-8-10-20-15-37-15H32z"/></svg>
+          <div class="stream"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="beer" id="how">
+      <div class="wrap">
+        <h2>From one request to one reviewed commit</h2>
+        <p class="lede">Tell your agent “Publish this project to my Homebrew tap using tap-brewer.” It then works through five steps in order.</p>
+        <ol class="steps">
+          <li><h3>Finds your tap</h3><p>Checks your GitHub login, looks for a <code>homebrew-*</code> repository on your account, and clones it into a temporary directory.</p></li>
+          <li><h3>Reads your project</h3><p>Detects the language from its manifest, then downloads the release tarball and computes its SHA256. If there is no release, it stops and asks.</p></li>
+          <li><h3>Writes the formula</h3><p>Renders <code>Formula/&lt;name&gt;.rb</code> from a template that follows <code>brew audit --strict</code> rules. Your custom blocks survive updates.</p></li>
+          <li><h3>Updates the README</h3><p>Adds or replaces one row in the tap’s formula table, keeps it sorted, and runs <code>brew style</code> when Homebrew is installed.</p></li>
+          <li><h3>Waits for you</h3><p>Shows the formula and the full diff. After you confirm, it commits and either pushes to <code>main</code> or opens a pull request.</p></li>
+        </ol>
+
+        <div class="formula">
+          <div>
+            <h2>The formula it writes</h2>
+            <p class="lede">These are the real templates, filled in for a project called <code>sample-tool</code>. The zeros stand in for the checksum of your release.</p>
+            <p>Rust projects work too. The agent builds those formulas from rules in <a href="https://github.com/AtaCanYmc/tap-brewer/blob/main/SKILL.md">SKILL.md</a>.</p>
+          </div>
+          <div>
+            <div class="tabs"></div>
+            <div class="panel" id="formula-python" data-label="Python">
+              <pre tabindex="0" aria-label="Python formula"><code><span class="k">class</span> SampleTool &lt; Formula
+  <span class="k">include</span> Language::Python::Virtualenv
+
+  <span class="k">desc</span> <span class="s">"Inspect local build caches"</span>
+  <span class="k">homepage</span> <span class="s">"https://github.com/alice/sample-tool"</span>
+  <span class="k">url</span> <span class="s">"https://github.com/alice/sample-tool/archive/refs/tags/v1.0.0.tar.gz"</span>
+  <span class="k">sha256</span> <span class="s">"0000000000000000000000000000000000000000000000000000000000000000"</span>
+  <span class="k">license</span> <span class="s">"MIT"</span>
+
+  <span class="k">depends_on</span> <span class="s">"python@3.13"</span>
+
+<span class="c">  # For PyPI dependencies, generate `resource` blocks with `poet sample-tool`</span>
+<span class="c">  # and paste them above `def install`.</span>
+
+  <span class="k">def</span> install
+    virtualenv_install_with_resources
+  <span class="k">end</span>
+
+  <span class="k">test</span> <span class="k">do</span>
+    assert_match version.to_s, shell_output(<span class="s">"#{bin}/sample-tool --version"</span>)
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+            </div>
+            <div class="panel" id="formula-go" data-label="Go">
+              <pre tabindex="0" aria-label="Go formula"><code><span class="k">class</span> SampleTool &lt; Formula
+  <span class="k">desc</span> <span class="s">"Inspect local build caches"</span>
+  <span class="k">homepage</span> <span class="s">"https://github.com/alice/sample-tool"</span>
+  <span class="k">url</span> <span class="s">"https://github.com/alice/sample-tool/archive/refs/tags/v1.0.0.tar.gz"</span>
+  <span class="k">sha256</span> <span class="s">"0000000000000000000000000000000000000000000000000000000000000000"</span>
+  <span class="k">license</span> <span class="s">"MIT"</span>
+
+  <span class="k">depends_on</span> <span class="s">"go"</span> =&gt; :build
+
+  <span class="k">def</span> install
+    <span class="k">system</span> <span class="s">"go"</span>, <span class="s">"build"</span>, *std_go_args(ldflags: <span class="s">"-s -w"</span>), <span class="s">"."</span>
+  <span class="k">end</span>
+
+  <span class="k">test</span> <span class="k">do</span>
+    assert_match version.to_s, shell_output(<span class="s">"#{bin}/sample-tool --version"</span>)
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+            </div>
+            <div class="panel" id="formula-node" data-label="Node.js">
+              <pre tabindex="0" aria-label="Node.js formula"><code><span class="k">class</span> SampleTool &lt; Formula
+  <span class="k">desc</span> <span class="s">"Inspect local build caches"</span>
+  <span class="k">homepage</span> <span class="s">"https://github.com/alice/sample-tool"</span>
+  <span class="k">url</span> <span class="s">"https://github.com/alice/sample-tool/archive/refs/tags/v1.0.0.tar.gz"</span>
+  <span class="k">sha256</span> <span class="s">"0000000000000000000000000000000000000000000000000000000000000000"</span>
+  <span class="k">license</span> <span class="s">"MIT"</span>
+
+  <span class="k">depends_on</span> <span class="s">"node"</span>
+
+  <span class="k">def</span> install
+    <span class="k">system</span> <span class="s">"npm"</span>, <span class="s">"install"</span>, *std_npm_args
+    bin.install_symlink libexec.glob(<span class="s">"bin/*"</span>)
+  <span class="k">end</span>
+
+  <span class="k">test</span> <span class="k">do</span>
+    assert_match version.to_s, shell_output(<span class="s">"#{bin}/sample-tool --version"</span>)
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+            </div>
+            <div class="panel" id="formula-shell" data-label="Shell">
+              <pre tabindex="0" aria-label="Shell formula"><code><span class="k">class</span> SampleTool &lt; Formula
+  <span class="k">desc</span> <span class="s">"Inspect local build caches"</span>
+  <span class="k">homepage</span> <span class="s">"https://github.com/alice/sample-tool"</span>
+  <span class="k">url</span> <span class="s">"https://github.com/alice/sample-tool/archive/refs/tags/v1.0.0.tar.gz"</span>
+  <span class="k">sha256</span> <span class="s">"0000000000000000000000000000000000000000000000000000000000000000"</span>
+  <span class="k">license</span> <span class="s">"MIT"</span>
+
+  <span class="k">def</span> install
+    bin.install <span class="s">"sample-tool.sh"</span> =&gt; <span class="s">"sample-tool"</span>
+  <span class="k">end</span>
+
+  <span class="k">test</span> <span class="k">do</span>
+    assert_match version.to_s, shell_output(<span class="s">"#{bin}/sample-tool --version"</span>)
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper">
+      <div class="wrap">
+        <h2>What it won’t do</h2>
+        <dl class="rules">
+          <div><dt>Touch your project</dt><dd>Tap changes happen in a separate clone under <code>/tmp/tap-brewer-work</code>.</dd></div>
+          <div><dt>Guess a checksum</dt><dd>A script downloads the release tarball and hashes it.</dd></div>
+          <div><dt>Commit without asking</dt><dd>You see the diff first, and nothing is committed until you confirm.</dd></div>
+          <div><dt>Force-push</dt><dd>Your tap’s history is never rewritten.</dd></div>
+        </dl>
+        <p class="note">These are instructions to an AI agent, not a sandbox. Your agent’s own permission settings still apply.</p>
+
+        <div class="install" id="install">
+          <h2>Install it for your agent</h2>
+          <p class="lede">You also need <code>gh</code>, signed in to GitHub, plus <code>git</code>, <code>curl</code>, and Python 3.9 or later.</p>
+          <ul class="install-list">
+            <li><h3>Any agent, with npx</h3><div class="command"><code>npx skills add AtaCanYmc/tap-brewer</code></div></li>
+            <li><h3>Claude Code</h3><div class="command"><code>claude plugin marketplace add AtaCanYmc/tap-brewer &amp;&amp; claude plugin install tap-brewer@tap-brewer</code></div></li>
+            <li><h3>Gemini CLI</h3><div class="command"><code>gemini extensions install https://github.com/AtaCanYmc/tap-brewer</code></div></li>
+            <li><h3>Google Antigravity</h3><div class="command"><code>git clone https://github.com/AtaCanYmc/tap-brewer.git ~/.gemini/config/plugins/tap-brewer</code></div></li>
+            <li><h3>Codex</h3><div class="command"><code>git clone https://github.com/AtaCanYmc/tap-brewer.git ~/.codex/skills/tap-brewer</code></div></li>
+            <li><h3>Cursor</h3><div class="command"><code>git clone https://github.com/AtaCanYmc/tap-brewer.git ~/.cursor/skills/tap-brewer</code></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cellar" id="docs">
+    <div class="wrap">
+      <h2>Read the docs</h2>
+      <ul class="guides">
+        <li><a href="https://github.com/AtaCanYmc/tap-brewer/blob/main/docs/getting-started.md">Getting started</a><p>Create a tap and publish your first formula.</p></li>
+        <li><a href="https://github.com/AtaCanYmc/tap-brewer/blob/main/docs/workflow.md">Publishing workflow</a><p>What happens in each step, and the audit rules.</p></li>
+        <li><a href="https://github.com/AtaCanYmc/tap-brewer/blob/main/docs/troubleshooting.md">Troubleshooting</a><p>Error messages and formula failures, with fixes.</p></li>
+        <li><a href="https://github.com/AtaCanYmc/tap-brewer/blob/main/docs/templates.md">Formula templates</a><p>Placeholders and notes for each language.</p></li>
+        <li><a href="https://github.com/AtaCanYmc/tap-brewer/blob/main/docs/scripts.md">Helper scripts</a><p>Use the release fetcher and README updater alone.</p></li>
+        <li><a href="https://github.com/AtaCanYmc/tap-brewer/blob/main/docs/plugins.md">Plugin packaging</a><p>Manifests and install paths for each agent.</p></li>
+      </ul>
+      <footer>
+        <p>Made by <a href="https://github.com/AtaCanYmc">AtaCanYmc</a>. Not affiliated with Homebrew.</p>
+        <a href="https://github.com/AtaCanYmc/tap-brewer/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/AtaCanYmc/tap-brewer/blob/main/ROADMAP.md">Roadmap</a>
+        <a href="https://github.com/AtaCanYmc/tap-brewer/blob/main/LICENSE">License</a>
+      </footer>
+    </div>
+  </div>
+  <p class="skip" id="status" role="status"></p>
+</body>
+</html>
