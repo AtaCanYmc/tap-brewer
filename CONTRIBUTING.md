@@ -56,3 +56,14 @@ Common types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
 - Scripts remain zero-dependency and executable (`chmod +x`).
 - Documentation stays concise, grounded, and free of marketing fluff, emojis, or broken relative links.
 - No unrelated files or temporary artifacts are included in the diff.
+
+## Automatic Merging
+
+The `auto-merge` job in `.github/workflows/ci.yml` squash-merges a pull request once all tests pass. It applies to:
+
+- Pull requests opened by the repository owner. Open the pull request as a draft to hold it back.
+- Minor and patch updates from Dependabot. Major updates are merged by hand.
+
+Pull requests from forks and from `release-please` are always merged by hand.
+
+The job needs a fine-grained personal access token for this repository, with read and write access to Contents, Pull requests, and Workflows. Save it as `AUTO_MERGE_TOKEN` in both the Actions and the Dependabot secrets. Without the token, the job leaves a notice and does not merge.
