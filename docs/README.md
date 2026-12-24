@@ -2,25 +2,28 @@
 
 # tap-brewer Documentation
 
-Technical reference for the `tap-brewer` workflow, helper scripts, Homebrew formula templates, and multi-agent plugin manifests.
+New to `tap-brewer`? Start with [Getting started](getting-started.md). It takes you from no tap to a formula you can install.
 
-## Table of Contents
+## Guides
 
-- [Guide Index](#guide-index)
-- [Quick Links](#quick-links)
-
-## Guide Index
-
-| Document | Scope |
+| Document | Covers |
 | --- | --- |
-| [workflow.md](workflow.md) | Five-step publishing lifecycle, tap discovery, `brew audit --strict` rules, and `well-document` tap re-documentation |
-| [scripts.md](scripts.md) | CLI flags, exit codes, and JSON schemas for `fetch_release_info.sh` and `refactor_tap_readme.py` |
-| [templates.md](templates.md) | Placeholder variables and ecosystem notes for Python, Go, Node.js, Shell, and Rust formulas |
-| [plugins.md](plugins.md) | Manifest layout, symlink bundle architecture, and installation paths across agent platforms |
+| [Getting started](getting-started.md) | Creating a tap, publishing a release, and running the skill for the first time |
+| [Publishing workflow](workflow.md) | The five steps, class naming, `brew audit --strict` rules, and commit policy |
+| [Troubleshooting](troubleshooting.md) | Error messages and formula failures, with fixes |
 
-## Quick Links
+## Reference
 
-- Skill definition: [`SKILL.md`](../SKILL.md)
-- Contributing guide: [`CONTRIBUTING.md`](../CONTRIBUTING.md)
-- Security policy: [`SECURITY.md`](../SECURITY.md)
-- Roadmap: [`ROADMAP.md`](../ROADMAP.md)
+| Document | Covers |
+| --- | --- |
+| [Helper scripts](scripts.md) | Flags, exit codes, and JSON output of both scripts |
+| [Formula templates](templates.md) | Placeholders and notes for Python, Go, Node.js, Shell, and Rust |
+| [Plugin packaging](plugins.md) | Manifests, symlinks, and install paths for each agent |
+
+## Project
+
+- [`SKILL.md`](../SKILL.md): the instructions the agent follows
+- [Contributing](../CONTRIBUTING.md)
+- [Security policy](../SECURITY.md)
+- [Roadmap](../ROADMAP.md)
+- [Changelog](../CHANGELOG.md)

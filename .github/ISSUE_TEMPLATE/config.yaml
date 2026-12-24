@@ -3,6 +3,6 @@ contact_links:
   - name: Security Vulnerabilities
     url: https://github.com/AtaCanYmc/tap-brewer/security/policy
     about: Please report security vulnerabilities privately according to our security policy.
-  - name: Community and Questions
-    url: https://github.com/AtaCanYmc/tap-brewer/discussions
-    about: Ask questions and discuss ideas with the community.
+  - name: Troubleshooting
+    url: https://github.com/AtaCanYmc/tap-brewer/blob/main/docs/troubleshooting.md
+    about: Check known errors and their fixes before opening an issue.

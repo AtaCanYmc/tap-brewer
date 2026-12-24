@@ -9,16 +9,24 @@ Clone the repository and run the local test suite:
 ```bash
 git clone https://github.com/AtaCanYmc/tap-brewer.git
 cd tap-brewer
-python3 -m unittest discover -s tests -v
+make check
 ```
 
-Validate shell scripts with:
-
-```bash
-bash -n scripts/fetch_release_info.sh
-```
+`make check` lints the scripts, templates, documentation, and plugin manifests, then runs the unit tests. Run `make help` to list the individual targets.
 
 If `brew` is installed locally, `tests/test_tap_brewer.py` automatically runs `brew style` against rendered versions of all templates under `templates/`.
+
+## Website
+
+The website is plain HTML and CSS in `docs/`, with no build step. Preview it locally:
+
+```bash
+python3 -m http.server 8000 --directory docs
+```
+
+Then open `http://localhost:8000`. The formula samples in `docs/index.html` must match the rendered files in `templates/`. A unit test fails when they differ, so update both together.
+
+GitHub Pages serves the site from the `/docs` folder on `main`.
 
 ## Branch Naming
 
@@ -43,7 +51,7 @@ Common types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
 
 ## Pull Request Checklist
 
-- All tests pass via `python3 -m unittest discover -s tests -v`.
+- Lint and tests pass via `make check`.
 - Any changes to `templates/*.rb.tmpl` pass `ruby -c` and `brew style`.
 - Scripts remain zero-dependency and executable (`chmod +x`).
 - Documentation stays concise, grounded, and free of marketing fluff, emojis, or broken relative links.

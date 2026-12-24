@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import html
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -230,6 +232,20 @@ class TestTemplates(unittest.TestCase):
             if brew:
                 style = subprocess.run([brew, "style", *rendered_files], capture_output=True, text=True)
                 self.assertEqual(style.returncode, 0, f"brew style failed:\n{style.stdout}\n{style.stderr}")
+
+    def test_website_samples_match_templates(self) -> None:
+        page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        samples = {
+            name: html.unescape(re.sub(r"<[^>]+>", "", code))
+            for name, code in re.findall(r'id="formula-(\w+)".*?<code>(.*?)</code>', page, re.S)
+        }
+        templates = {p.name.removesuffix(".rb.tmpl"): p for p in TEMPLATES_DIR.glob("*.rb.tmpl")}
+        self.assertEqual(samples.keys(), templates.keys())
+        for name, path in templates.items():
+            rendered = path.read_text(encoding="utf-8")
+            for key, val in self.SAMPLE_VALUES.items():
+                rendered = rendered.replace(key, val)
+            self.assertEqual(samples[name], rendered.rstrip(), f"docs/index.html is out of date with {path.name}")
 
 
 class TestPluginManifests(unittest.TestCase):
